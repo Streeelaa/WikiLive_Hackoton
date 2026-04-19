@@ -1,0 +1,167 @@
+.docTree {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.docTreeHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.docTreeSearch {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-family: var(--font-text);
+  font-size: 13px;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.docTreeSearch:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-focus);
+}
+
+.docTreeSearch::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.docTreeNewBtn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.docTreeNewBtn:hover {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+.docTreeList {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.docTreeEmpty {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+}
+
+.docTreeNodeRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background 0.1s;
+}
+
+.docTreeNodeRow:hover {
+  background: var(--color-hover);
+}
+
+.docTreeNodeRow.active {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.docTreeExpandBtn {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.docTreeExpandIcon {
+  font-size: 8px;
+  transition: transform 0.15s;
+  display: inline-block;
+}
+
+.docTreeExpandIcon.expanded {
+  transform: rotate(90deg);
+}
+
+.docTreeExpandSpacer {
+  width: 18px;
+  flex-shrink: 0;
+}
+
+.docTreeNodeIcon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.docTreeNodeTitle {
+  flex: 1;
+  font-family: var(--font-compact);
+  font-size: 13px;
+  font-weight: 500;
+  color: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.docTreeActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.docTreeNodeRow:hover .docTreeActions,
+.docTreeNodeRow.active .docTreeActions {
+  opacity: 1;
+}
+
+.docTreeActionBtn {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.docTreeActionBtn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}

@@ -1,0 +1,87 @@
+services:
+  client:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      server:
+        condition: service_started
+      sync:
+        condition: service_started
+    restart: unless-stopped
+
+  server:
+    build: ./backend
+    ports:
+      - "4000:4000"
+    environment:
+      MWS_TABLES_API_TOKEN: "${MWS_TABLES_API_TOKEN}"
+      MWS_TABLES_BASE_URL: "https://tables.mws.ru"
+      MWS_TABLES_SPACE_ID: "${MWS_TABLES_SPACE_ID}"
+      MWS_GPT_API_KEY: "${MWS_GPT_API_KEY}"
+      MWS_GPT_BASE_URL: "https://api.gpt.mws.ru/v1"
+      MWS_GPT_MODEL: "mws-gpt-alpha"
+      PG_HOST: "db"
+      PG_PORT: "5432"
+      PG_DATABASE: "docflow"
+      PG_USER: "docflow"
+      PG_PASSWORD: "docflow"
+      REDIS_URL: "redis://cache:6379"
+      YJS_SERVER_URL: "ws://sync:4001"
+      PORT: "4000"
+      FRONTEND_URL: "http://localhost:3000"
+      JWT_SECRET: "${JWT_SECRET:-wikilive-local-dev}"
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    restart: unless-stopped
+
+  sync:
+    build: ./yjs-server
+    ports:
+      - "4001:4001"
+    volumes:
+      - sync-data:/app/data
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: docflow
+      POSTGRES_USER: docflow
+      POSTGRES_PASSWORD: docflow
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./backend/src/schema/001_foundation.sql:/docker-entrypoint-initdb.d/001_foundation.sql:ro
+      - ./backend/src/schema/002_discussions.sql:/docker-entrypoint-initdb.d/002_discussions.sql:ro
+      - ./backend/src/schema/003_doc_hierarchy.sql:/docker-entrypoint-initdb.d/003_doc_hierarchy.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docflow -d docflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  cache:
+    image: redis:7-alpine
+    volumes:
+      - cache-data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  cache-data:
+  sync-data:

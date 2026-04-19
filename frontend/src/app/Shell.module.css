@@ -1,0 +1,5 @@
+/* Shell-specific overrides (layout tokens live in tokens.css) */
+
+.shellRoot {
+  display: contents;
+}

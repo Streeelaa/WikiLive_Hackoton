@@ -1,0 +1,117 @@
+.refsPanel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.refsHeader {
+  padding: 12px 14px 8px;
+}
+
+.refsTitle {
+  font-family: var(--font-compact);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.refsCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.refsLoading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.refsEmpty {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+}
+
+.refsList {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.refsItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  border-bottom: 1px solid var(--color-border-light);
+  transition: background 0.1s;
+}
+
+.refsItem:hover {
+  background: var(--color-hover);
+}
+
+.refsSource {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.refsIcon {
+  font-size: 13px;
+}
+
+.refsSourceTitle {
+  font-family: var(--font-compact);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.refsContext {
+  padding-left: 22px;
+}
+
+.refsSnippet {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.refsHighlight {
+  background: rgba(255, 0, 50, 0.12);
+  padding: 0 2px;
+  border-radius: 2px;
+  font-weight: 500;
+}
+
+.refsDate {
+  padding-left: 22px;
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}

@@ -1,0 +1,92 @@
+.cmdPanel {
+  position: absolute;
+  z-index: 50;
+  width: 320px;
+  max-height: 380px;
+  overflow-y: auto;
+  border: 1px solid rgba(78, 42, 56, 0.12);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 245, 237, 0.94));
+  box-shadow: var(--elevation-3);
+  backdrop-filter: blur(18px);
+}
+
+.cmdHeader {
+  padding: 14px 16px 6px;
+  color: var(--c-fg-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cmdGroup {
+  padding-bottom: 6px;
+}
+
+.cmdCategory {
+  padding: 6px 16px 4px;
+  color: var(--c-fg-dim);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cmdRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s ease;
+}
+
+.cmdRow:hover,
+.cmdRow.selected {
+  background: rgba(255, 0, 50, 0.08);
+}
+
+.cmdIcon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(32, 21, 29, 0.06);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.cmdText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cmdLabel {
+  color: var(--c-fg-headline);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.cmdDesc {
+  color: var(--c-fg-muted);
+  font-size: 0.74rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cmdEmpty {
+  padding: 22px 16px;
+  color: var(--c-fg-muted);
+  text-align: center;
+  font-size: 0.84rem;
+}

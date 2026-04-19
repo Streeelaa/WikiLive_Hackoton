@@ -1,0 +1,133 @@
+.revisions {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.revisionsHeader {
+  padding: 12px 14px 8px;
+}
+
+.revisionsTitle {
+  font-family: var(--font-compact);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.revisionsLoading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.revisionsEmpty {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+}
+
+.revisionsList {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.revisionsItem {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border-light);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.revisionsItem:hover {
+  background: var(--color-hover);
+}
+
+.revisionsItem.expanded {
+  background: var(--color-primary-light);
+}
+
+.revisionsItemHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.revisionsNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-compact);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.revisionsMeta {
+  flex: 1;
+}
+
+.revisionsMetaTitle {
+  font-family: var(--font-compact);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.revisionsMetaInfo {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+.revisionsDiff {
+  margin-top: 8px;
+  padding: 8px;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-sm);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.diffLineAdded {
+  background: rgba(38, 205, 88, 0.15);
+  color: #027722;
+}
+
+.diffLineRemoved {
+  background: rgba(249, 87, 33, 0.15);
+  color: #ba360a;
+  text-decoration: line-through;
+}
+
+.revisionsRestoreBtn {
+  margin-top: 6px;
+  padding: 4px 12px;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-compact);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.revisionsRestoreBtn:hover {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}

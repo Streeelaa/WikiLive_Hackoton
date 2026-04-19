@@ -1,0 +1,214 @@
+.notePanel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.noteHeader {
+  padding: 12px 14px 8px;
+}
+
+.noteTitle {
+  font-family: var(--font-compact);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.noteCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.noteNew {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.noteNewInput {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-text);
+  font-size: 13px;
+  resize: none;
+  background: var(--color-bg-secondary);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.noteNewInput:focus {
+  border-color: var(--color-accent);
+}
+
+.noteSubmitBtn {
+  align-self: flex-end;
+  padding: 6px 14px;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-wide);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.2s ease-out;
+}
+
+.noteSubmitBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.noteSubmitBtn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.noteLoading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.noteEmpty {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+}
+
+.noteList {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.noteItem {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border-light);
+  transition: background 0.1s;
+}
+
+.noteItem:hover {
+  background: var(--color-hover);
+}
+
+.noteItem.settled {
+  opacity: 0.6;
+}
+
+.noteItemHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.noteAuthor {
+  font-family: var(--font-compact);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.noteTime {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+}
+
+.noteExcerpt {
+  padding: 4px 8px;
+  margin-bottom: 6px;
+  background: rgba(250, 192, 49, 0.12);
+  border-left: 3px solid var(--color-warning);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+.noteExcerpt.settled {
+  background: rgba(38, 205, 88, 0.08);
+  border-left-color: var(--color-positive);
+}
+
+.noteBody {
+  font-size: 13px;
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+.noteActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.noteSettleBtn,
+.noteDeleteBtn {
+  padding: 2px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  font-family: var(--font-compact);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  transition: all 0.15s;
+}
+
+.noteSettleBtn:hover {
+  background: rgba(38, 205, 88, 0.1);
+  border-color: var(--color-positive);
+  color: var(--color-positive);
+}
+
+.noteDeleteBtn:hover {
+  background: rgba(249, 87, 33, 0.1);
+  border-color: var(--color-negative);
+  color: var(--color-negative);
+}
+
+.noteSettledSection {
+  border-top: 1px solid var(--color-border);
+  padding: 8px 0;
+}
+
+.noteSettledToggle {
+  width: 100%;
+  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-compact);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+  text-align: left;
+}
+
+.noteSettledToggle:hover {
+  color: var(--color-text-secondary);
+}
